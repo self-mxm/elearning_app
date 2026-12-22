@@ -1,0 +1,110 @@
+{
+	"nodes":[
+		{"id":"legend","type":"text","text":"## Légende\n\n- 🟣 **Acteurs** : Utilisateur, Editeur\n- 🔵 **Organisation & profils** : Organisation, ProfilInstructeur\n- 🟢 **Contenu** : Cours, Module, Lecon, CoursInstructeur, MiseAjour\n- 🟠 **Apprentissage** : Inscription, ProgressionLecon, Commentaire\n\n`*` = champ optionnel","x":1700,"y":-900,"width":340,"height":300,"color":"3"},
+		{"id":"constraints","type":"text","text":"## Contraintes applicatives (triggers)\n\n- Exclusivité : un admin d'org ne peut pas avoir de ProfilInstructeur `independant`\n- `CoursInstructeur.instructeur_id.editeur_id = Cours.editeur_id`\n- `ProfilInstructeur(org_admin).utilisateur_id = Organisation.admin_utilisateur_id`\n- Publication : `statut='publie'` ⇒ ≥ 1 `CoursInstructeur`\n- 1 seul admin par organisation, 1 seule organisation par admin\n- Un ProfilInstructeur `independant` est exclusif avec admin d'org","x":1700,"y":-550,"width":340,"height":500,"color":"3"},
+		{"id":"editeur","type":"text","text":"## Editeur\n\n- `id` PK\n- `type` — `independant` | `organisation`\n- `nom`\n- `cree_le`\n\n1 Editeur par indépendant / par org","x":480,"y":-420,"width":340,"height":350,"color":"6"},
+		{"id":"cours","type":"text","text":"## Cours\n\n- `id` PK\n- `editeur_id` FK → Editeur\n- `titre`\n- `description`\n- `statut` — `brouillon` | `publie` | `retire`\n- `langue*`\n- `niveau*`\n- `duree_estimee_min*`\n- `miniature*`\n- `tags` text[]\n- `cree_le`\n- `publie_le*`\n- `retrait_annonce_le*`\n- `retrait_prevu_le*`\n- `retire_le*`\n- `retrait_permanent` bool\n\n**Publication** : ≥ 1 CoursInstructeur obligatoire","x":480,"y":280,"width":340,"height":650,"color":"4"},
+		{"id":"title","type":"text","text":"# Plateforme e-learning — Modèle de données v2.3\n\n**12 tables** · Instructeurs d'org = non-acteurs · Retrait permanent/temporaire · Notifications in-app dérivées\n\nLégende : `*` = optionnel · `PK` = clé primaire · `FK` = clé étrangère · `UQ` = unicité","x":-60,"y":-1600,"width":1200,"height":200,"color":"3"},
+		{"id":"inscription","type":"text","text":"## Inscription\n\n- `id` PK\n- `utilisateur_id` FK → Utilisateur\n- `cours_id` FK → Cours\n- `date`\n- `termine_le*`\n- `desinscrit_le*`\n- `maj_vues_le*`\n- `alertes_vues_le*`\n- `note*` (1–5)\n- `note_le*`\n- `raison_desinscription*` — `utilisateur` | `retrait_permanent`\n\nUQ partiel `(utilisateur_id, cours_id)` WHERE `desinscrit_le IS NULL`","x":-680,"y":430,"width":340,"height":500,"color":"2"},
+		{"id":"module","type":"text","text":"## Module\n\n- `id` PK\n- `cours_id` FK → Cours\n- `titre`\n- `ordre`\n- `cree_le`\n- `modifie_le*`\n- `retrait_annonce_le*`\n- `retrait_prevu_le*`\n- `retire_le*`\n- `retrait_permanent` bool\n\nUQ `(cours_id, ordre)`","x":1420,"y":1100,"width":340,"height":440,"color":"4"},
+		{"id":"utilisateur","type":"text","text":"## Utilisateur\n\n**Acteur** — apprenant, instructeur indépendant, ou admin d'org (exclusif)\n\n- `id` PK\n- `nom`\n- `email` UNIQUE\n- `mot_de_passe`\n- `objectif_quotidien_lecons*`\n- `fuseau_horaire*`\n- `cree_le`","x":10,"y":-1130,"width":340,"height":380,"color":"6"},
+		{"id":"organisation","type":"text","text":"## Organisation\n\n- `id` PK\n- `editeur_id` FK UNIQUE → Editeur\n- `admin_utilisateur_id` FK UNIQUE → Utilisateur\n- `description`\n- `cree_le`\n\nAdmin unique, exclusif avec instructeur indépendant\n1 org max par admin","x":-300,"y":-370,"width":340,"height":300,"color":"5"},
+		{"id":"mise_a_jour","type":"text","text":"## MiseAjour\n\n- `id` PK\n- `cours_id` FK → Cours\n- `type`\n- `cible_type*` — `cours` | `module` | `lecon`\n- `cible_id*`\n- `description`\n- `date`\n\nAuto sur toute modif structurelle/contenu\nNotifications in-app dérivées (inscriptions actives uniquement)","x":1700,"y":378,"width":340,"height":455,"color":"4"},
+		{"id":"cours_instructeur","type":"text","text":"## CoursInstructeur\n\n- `cours_id` FK → Cours\n- `instructeur_id` FK → ProfilInstructeur\n- `role` — `createur` | `instructeur`\n\nPK `(cours_id, instructeur_id)`\nContrainte : `ProfilInstructeur.editeur_id = Cours.editeur_id`","x":1250,"y":-245,"width":340,"height":280,"color":"4"},
+		{"id":"lecon","type":"text","text":"## Lecon\n\n- `id` PK\n- `module_id` FK → Module\n- `titre`\n- `contenu`\n- `type_contenu` — `video` | `lecture`\n- `ordre`\n- `cree_le`\n- `modifie_le*`\n- `retrait_annonce_le*`\n- `retrait_prevu_le*`\n- `retire_le*`\n- `retrait_permanent` bool\n\nUQ `(module_id, ordre)`","x":650,"y":1880,"width":340,"height":480,"color":"4"},
+		{"id":"profil_instructeur","type":"text","text":"## ProfilInstructeur\n\n- `id` PK\n- `utilisateur_id*` FK → Utilisateur\n- `editeur_id` FK → Editeur\n- `type_profil` — `independant` | `org_admin` | `org_instructeur` | `organisation`\n- `nom`\n- `photo*`\n- `bio*`\n- `cree_le`\n- `retire_le*`\n\n**Contraintes**\n- UQ `(utilisateur_id, editeur_id)` WHERE `utilisateur_id NOT NULL`\n- UQ `(editeur_id)` WHERE `type_profil='organisation'`\n- `independant`/`org_admin` → `utilisateur_id NOT NULL`\n- `org_instructeur`/`organisation` → `utilisateur_id NULL` (non-acteur)","x":1250,"y":-1270,"width":340,"height":660,"color":"5"},
+		{"id":"progression_lecon","type":"text","text":"## ProgressionLecon\n\n- `inscription_id` FK → Inscription\n- `lecon_id` FK → Lecon\n- `terminee_le`\n\nPK `(inscription_id, lecon_id)`","x":-680,"y":2000,"width":340,"height":240,"color":"2"},
+		{"id":"commentaire","type":"text","text":"## Commentaire\n\n- `id` PK\n- `inscription_id` FK → Inscription\n- `module_id*` FK → Module\n- `lecon_id*` FK → Lecon\n- `texte`\n- `date`\n- `modifie_le*`\n\nCHECK : `NOT (module_id AND lecon_id)`\nCommentaires publics sur cours publié, même après désinscription","x":-130,"y":1320,"width":340,"height":380,"color":"2"}
+	],
+	"edges":[
+		{"id":"e2","fromNode":"utilisateur","fromSide":"right","toNode":"profil_instructeur","toSide":"left","label":"utilisateur_id* (1-N)"},
+		{
+			"id":"e3",
+			"toFloating":false,
+			"fromFloating":false,
+			"styleAttributes":{"pathfindingMethod":"square"},
+			"fromNode":"utilisateur",
+			"fromSide":"left",
+			"toNode":"inscription",
+			"toSide":"top",
+			"label":"utilisateur_id (1-N)"
+		},
+		{"id":"e4","fromFloating":false,"fromNode":"editeur","fromSide":"left","toNode":"organisation","toSide":"right","label":"editeur_id (1-1)"},
+		{"id":"e5","fromFloating":false,"toFloating":false,"fromNode":"editeur","fromSide":"right","toNode":"profil_instructeur","toSide":"left","label":"editeur_id (1-N)"},
+		{"id":"e6","fromNode":"editeur","fromSide":"bottom","toNode":"cours","toSide":"top","label":"editeur_id (1-N)"},
+		{"id":"e7","fromNode":"profil_instructeur","fromSide":"bottom","toNode":"cours_instructeur","toSide":"top","label":"instructeur_id (1-N)"},
+		{"id":"e8","fromFloating":false,"fromNode":"cours","fromSide":"right","toNode":"cours_instructeur","toSide":"bottom","label":"cours_id (1-N)"},
+		{"id":"e9","fromNode":"cours","fromSide":"right","toNode":"mise_a_jour","toSide":"left","label":"cours_id (1-N)"},
+		{
+			"id":"e10",
+			"fromFloating":false,
+			"styleAttributes":{
+				"pathfindingMethod":null
+			},
+			"fromNode":"cours",
+			"fromSide":"left",
+			"toNode":"inscription",
+			"toSide":"right",
+			"label":"cours_id (1-N)"
+		},
+		{"id":"e11","fromFloating":false,"fromNode":"cours","fromSide":"right","toNode":"module","toSide":"top","label":"cours_id (1-N)"},
+		{"id":"e12","toFloating":false,"fromNode":"module","fromSide":"bottom","toNode":"lecon","toSide":"right","label":"module_id (1-N)"},
+		{
+			"id":"e13",
+			"fromFloating":false,
+			"styleAttributes":{
+				"pathfindingMethod":null
+			},
+			"toFloating":false,
+			"fromNode":"inscription",
+			"fromSide":"left",
+			"toNode":"progression_lecon",
+			"toSide":"left",
+			"label":"inscription_id (1-N)"
+		},
+		{
+			"id":"e14",
+			"fromFloating":false,
+			"styleAttributes":{
+				"pathfindingMethod":null
+			},
+			"fromNode":"lecon",
+			"fromSide":"left",
+			"toNode":"progression_lecon",
+			"toSide":"right",
+			"label":"lecon_id (1-N)"
+		},
+		{
+			"id":"e15",
+			"fromFloating":false,
+			"toFloating":false,
+			"styleAttributes":{
+				"pathfindingMethod":null
+			},
+			"fromNode":"inscription",
+			"fromSide":"right",
+			"toNode":"commentaire",
+			"toSide":"top",
+			"label":"inscription_id (1-N)"
+		},
+		{
+			"id":"e16",
+			"toFloating":false,
+			"fromFloating":false,
+			"styleAttributes":{
+				"pathfindingMethod":null
+			},
+			"fromNode":"module",
+			"fromSide":"left",
+			"toNode":"commentaire",
+			"toSide":"right",
+			"label":"module_id* (0-N)"
+		},
+		{"id":"e17","toFloating":false,"fromNode":"lecon","fromSide":"left","toNode":"commentaire","toSide":"bottom","label":"lecon_id* (0-N)"},
+		{"id":"e1","fromFloating":false,"fromNode":"utilisateur","fromSide":"left","toNode":"organisation","toSide":"top","label":"admin_utilisateur_id (1-1)"}
+	],
+	"metadata":{
+		"version":"1.0-1.0",
+		"frontmatter":{}
+	}
+}

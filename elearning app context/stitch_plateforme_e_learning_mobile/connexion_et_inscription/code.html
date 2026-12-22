@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="fr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion et inscription — FormaFlow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#DDF247',
+        'on-accent': '#1A1E00',
+        'warning': '#F59E0B',
+        'on-warning': '#1A1200',
+        'warning-container': '#3B2806',
+        'on-warning-container': '#FDE68A',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'light-primary': '#596400',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DDF247',
+        'light-on-primary-container': '#2D3400',
+        'light-secondary': '#5B6322',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DFE999',
+        'light-on-secondary-container': '#2D3400',
+        'light-tertiary': '#226773',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B1F1FF',
+        'light-on-tertiary-container': '#00363E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBFAE8',
+        'light-on-background': '#1B1C12',
+        'light-surface': '#FBFAE8',
+        'light-surface-dim': '#DCDBC9',
+        'light-surface-bright': '#FBFAE8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4E2',
+        'light-surface-container': '#F0EFDD',
+        'light-surface-container-high': '#EAE9D7',
+        'light-surface-container-highest': '#E4E3D2',
+        'light-on-surface': '#1B1C12',
+        'light-surface-variant': '#E3E4C9',
+        'light-on-surface-variant': '#464835',
+        'light-outline': '#777962',
+        'light-outline-variant': '#C7C8AE',
+        'light-inverse-surface': '#303125',
+        'light-inverse-on-surface': '#F3F2E0',
+        'light-inverse-primary': '#BDD124',
+        'dark-primary': '#D9EE43',
+        'dark-on-primary': '#1A1E00',
+        'dark-primary-container': '#D9EE43',
+        'dark-on-primary-container': '#1A1E00',
+        'dark-secondary': '#C3CD80',
+        'dark-on-secondary': '#2D3400',
+        'dark-secondary-container': '#434B0B',
+        'dark-on-secondary-container': '#EEF7A6',
+        'dark-tertiary': '#91D1DE',
+        'dark-on-tertiary': '#00363E',
+        'dark-tertiary-container': '#004E5A',
+        'dark-on-tertiary-container': '#D4F7FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#13140A',
+        'dark-on-background': '#E4E3D2',
+        'dark-surface': '#13140A',
+        'dark-surface-dim': '#13140A',
+        'dark-surface-bright': '#393A2E',
+        'dark-surface-container-lowest': '#0E0F06',
+        'dark-surface-container-low': '#1B1C12',
+        'dark-surface-container': '#1F2015',
+        'dark-surface-container-high': '#2A2B1F',
+        'dark-surface-container-highest': '#35362A',
+        'dark-on-surface': '#E4E3D2',
+        'dark-surface-variant': '#464835',
+        'dark-on-surface-variant': '#C7C8AE',
+        'dark-outline': '#91927B',
+        'dark-outline-variant': '#464835',
+        'dark-inverse-surface': '#E4E3D2',
+        'dark-inverse-on-surface': '#303125',
+        'dark-inverse-primary': '#596400',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '20px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-dark-surface flex flex-col justify-between gap-6 px-page-margin py-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Brand & Value Prop -->
+    <header class="flex flex-col gap-3 pt-4">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">
+          Forma<span class="text-accent">Flow</span>
+        </span>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Fermer" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-on-surface text-balance pt-2">
+        Reprenez là où vous vous êtes arrêté
+      </h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+        Connectez-vous pour vous inscrire aux cours, suivre votre objectif journalier et conserver votre progression.
+      </p>
+    </header>
+
+    <!-- Auth Card -->
+    <main class="rounded-xl bg-dark-surface-container p-5 flex flex-col gap-5 border border-dark-outline-variant">
+
+      <!-- Mode Switcher (Connexion / Inscription) -->
+      <div class="grid grid-cols-2 gap-1.5 rounded-full bg-dark-surface-container-high p-1 border border-dark-outline-variant">
+        <button type="button" data-auth-tab="login" class="auth-tab rounded-full bg-accent text-on-accent py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          Connexion
+        </button>
+        <button type="button" data-auth-tab="signup" class="auth-tab rounded-full text-dark-on-surface-variant py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
+          Créer un compte
+        </button>
+      </div>
+
+      <!-- Form Fields -->
+      <form class="flex flex-col gap-4" onsubmit="return false;">
+        <label id="name-field" hidden class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Nom complet</span>
+          <input type="text" placeholder="Léa Moreau" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Adresse e-mail</span>
+          <input type="email" placeholder="lea.moreau@universite.fr" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Mot de passe</span>
+            <a id="forgot-link" href="#reset" class="font-label text-label-sm text-accent hover:underline">Mot de passe oublié ?</a>
+          </div>
+          <div class="relative flex items-center">
+            <input id="password-input" type="password" placeholder="••••••••" class="w-full rounded-md bg-dark-surface-container-high border border-dark-outline-variant pl-3.5 pr-11 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent">
+            <button id="toggle-password" type="button" aria-label="Afficher le mot de passe" class="absolute right-3 text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[20px]">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <button id="auth-submit-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-3 rounded-full bg-accent text-on-accent px-5 py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-primary">
+          <span data-design-text-token="label-lg">Se connecter</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </form>
+    </main>
+
+    <!-- Footer Privacy Note -->
+    <footer class="text-center pb-2">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant text-balance">
+        Votre progression reste strictement personnelle et invisible pour les instructeurs et organisations.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.auth-tab');
+      const nameField = document.getElementById('name-field');
+      const forgotLink = document.getElementById('forgot-link');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      const pwdInput = document.getElementById('password-input');
+      const togglePwd = document.getElementById('toggle-password');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const isSignup = tab.getAttribute('data-auth-tab') === 'signup';
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('bg-accent', active);
+            t.classList.toggle('text-on-accent', active);
+            t.classList.toggle('text-dark-on-surface-variant', !active);
+          });
+          nameField.hidden = !isSignup;
+          forgotLink.hidden = isSignup;
+          submitBtn.querySelector('span[data-design-text-token]').textContent = isSignup ? 'Créer mon compte' : 'Se connecter';
+        });
+      });
+
+      togglePwd.addEventListener('click', () => {
+        const show = pwdInput.type === 'password';
+        pwdInput.type = show ? 'text' : 'password';
+        togglePwd.querySelector('.material-symbols-outlined').textContent = show ? 'visibility_off' : 'visibility';
+      });
+    })();
+  </script>
+
+
+</body></html>

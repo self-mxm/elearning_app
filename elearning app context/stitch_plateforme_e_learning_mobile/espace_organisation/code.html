@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="fr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace organisation — FormaFlow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#DDF247',
+        'on-accent': '#1A1E00',
+        'warning': '#F59E0B',
+        'on-warning': '#1A1200',
+        'warning-container': '#3B2806',
+        'on-warning-container': '#FDE68A',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'light-primary': '#596400',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DDF247',
+        'light-on-primary-container': '#2D3400',
+        'light-secondary': '#5B6322',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DFE999',
+        'light-on-secondary-container': '#2D3400',
+        'light-tertiary': '#226773',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B1F1FF',
+        'light-on-tertiary-container': '#00363E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBFAE8',
+        'light-on-background': '#1B1C12',
+        'light-surface': '#FBFAE8',
+        'light-surface-dim': '#DCDBC9',
+        'light-surface-bright': '#FBFAE8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4E2',
+        'light-surface-container': '#F0EFDD',
+        'light-surface-container-high': '#EAE9D7',
+        'light-surface-container-highest': '#E4E3D2',
+        'light-on-surface': '#1B1C12',
+        'light-surface-variant': '#E3E4C9',
+        'light-on-surface-variant': '#464835',
+        'light-outline': '#777962',
+        'light-outline-variant': '#C7C8AE',
+        'light-inverse-surface': '#303125',
+        'light-inverse-on-surface': '#F3F2E0',
+        'light-inverse-primary': '#BDD124',
+        'dark-primary': '#D9EE43',
+        'dark-on-primary': '#1A1E00',
+        'dark-primary-container': '#D9EE43',
+        'dark-on-primary-container': '#1A1E00',
+        'dark-secondary': '#C3CD80',
+        'dark-on-secondary': '#2D3400',
+        'dark-secondary-container': '#434B0B',
+        'dark-on-secondary-container': '#EEF7A6',
+        'dark-tertiary': '#91D1DE',
+        'dark-on-tertiary': '#00363E',
+        'dark-tertiary-container': '#004E5A',
+        'dark-on-tertiary-container': '#D4F7FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#13140A',
+        'dark-on-background': '#E4E3D2',
+        'dark-surface': '#13140A',
+        'dark-surface-dim': '#13140A',
+        'dark-surface-bright': '#393A2E',
+        'dark-surface-container-lowest': '#0E0F06',
+        'dark-surface-container-low': '#1B1C12',
+        'dark-surface-container': '#1F2015',
+        'dark-surface-container-high': '#2A2B1F',
+        'dark-surface-container-highest': '#35362A',
+        'dark-on-surface': '#E4E3D2',
+        'dark-surface-variant': '#464835',
+        'dark-on-surface-variant': '#C7C8AE',
+        'dark-outline': '#91927B',
+        'dark-outline-variant': '#464835',
+        'dark-inverse-surface': '#E4E3D2',
+        'dark-inverse-on-surface': '#303125',
+        'dark-inverse-primary': '#596400',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '20px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-dark-surface flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- App Header (Shared Shell) -->
+    <header class="px-page-margin pt-5 pb-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-accent text-on-accent flex items-center justify-center font-headline text-label-lg">
+          ES
+        </div>
+        <div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Admin unique · Organisation</p>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">École Sup&#39; Numérique</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Rechercher dans l&#39;organisation" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest">
+          <span class="material-symbols-outlined text-[20px]">search</span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications in-app" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-accent"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pb-28 flex flex-col gap-6">
+
+      <!-- Organization Aggregated KPIs -->
+      <section class="flex flex-col gap-3" aria-labelledby="org-stats-heading">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="org-stats-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">
+            Vue agrégée
+          </h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">6 cours publiés</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 items-stretch">
+          <div class="h-full rounded-md bg-dark-surface-container-high p-3.5 flex flex-col justify-between gap-1 border border-dark-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Inscriptions actives</span>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-accent tabular-nums">1 284</p>
+          </div>
+          <div class="h-full rounded-md bg-dark-surface-container-high p-3.5 flex flex-col justify-between gap-1 border border-dark-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Complétion moy.</span>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">71%</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Organization Instructors (Non-actor profiles + Org profile) -->
+      <section class="flex flex-col gap-3" aria-labelledby="org-instructors-heading">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="org-instructors-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">
+            Instructeurs rattachés
+          </h2>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant px-3.5 py-1.5 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-md">Ajouter</span>
+          </button>
+        </div>
+
+        <!-- Org Profile as Instructor -->
+        <div class="rounded-md bg-dark-surface-container p-3.5 flex items-center justify-between gap-3 border border-dark-outline-variant">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-accent text-on-accent flex items-center justify-center font-headline text-label-lg">
+              ES
+            </div>
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">École Sup&#39; Numérique</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant tabular-nums">Profil organisation · 2 cours · 4,8 ★</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-dark-secondary-container text-dark-on-secondary-container px-2.5 py-0.5">Org</span>
+        </div>
+
+        <!-- Non-actor Instructor 1 -->
+        <div class="rounded-md bg-dark-surface-container p-3.5 flex items-center justify-between gap-3 border border-dark-outline-variant">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-dark-tertiary-container text-dark-on-tertiary-container flex items-center justify-center font-headline text-label-lg">
+              NM
+            </div>
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Nadia Mansouri</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant tabular-nums">Sans compte · 3 cours · 4,9 ★</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">640 inscrits</span>
+        </div>
+
+        <!-- Non-actor Instructor 2 -->
+        <div class="rounded-md bg-dark-surface-container p-3.5 flex items-center justify-between gap-3 border border-dark-outline-variant">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant flex items-center justify-center font-headline text-label-lg">
+              LP
+            </div>
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Lucie Perrot</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant tabular-nums">Sans compte · 1 cours · 4,6 ★</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">190 inscrits</span>
+        </div>
+      </section>
+
+      <!-- Organization Catalog Courses -->
+      <section class="flex flex-col gap-3" aria-labelledby="org-courses-heading">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="org-courses-heading" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">
+            Catalogue de l&#39;organisation
+          </h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Affectations</span>
+        </div>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-dark-surface-container-high p-4 flex flex-col gap-3 border border-dark-outline-variant">
+          <header class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-success text-on-success px-2.5 py-0.5">Publié</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent tabular-nums">4,9 ★ · 76% complétion</span>
+          </header>
+          <div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Accessibilité Numérique</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant mt-1">
+              Affecté à : Nadia Mansouri, École Sup&#39;
+            </p>
+          </div>
+          <footer class="flex items-center justify-end pt-1">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant px-4 py-1.5 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest">
+              <span data-design-text-token="label-md">Affecter</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Navigation Bar (Shared Shell) -->
+    <nav aria-label="Navigation principale" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-[350px] z-30 rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-3 py-2 flex items-center justify-around">
+      <a href="#catalogue" class="flex flex-col items-center gap-0.5 px-3 py-1 text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]">explore</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Catalogue</span>
+      </a>
+      <a href="#apprentissage" class="flex flex-col items-center gap-0.5 px-3 py-1 text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]">menu_book</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Cours</span>
+      </a>
+      <a href="#espace-pro" aria-current="page" class="flex flex-col items-center gap-0.5 px-3 py-1 text-accent">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">co_present</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Studio</span>
+      </a>
+      <a href="#profil" class="flex flex-col items-center gap-0.5 px-3 py-1 text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profil</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

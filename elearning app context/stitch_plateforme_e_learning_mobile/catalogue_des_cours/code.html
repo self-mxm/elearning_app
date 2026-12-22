@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="fr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue des cours — FormaFlow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#DDF247',
+        'on-accent': '#1A1E00',
+        'warning': '#F59E0B',
+        'on-warning': '#1A1200',
+        'warning-container': '#3B2806',
+        'on-warning-container': '#FDE68A',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'light-primary': '#596400',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DDF247',
+        'light-on-primary-container': '#2D3400',
+        'light-secondary': '#5B6322',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DFE999',
+        'light-on-secondary-container': '#2D3400',
+        'light-tertiary': '#226773',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B1F1FF',
+        'light-on-tertiary-container': '#00363E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBFAE8',
+        'light-on-background': '#1B1C12',
+        'light-surface': '#FBFAE8',
+        'light-surface-dim': '#DCDBC9',
+        'light-surface-bright': '#FBFAE8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4E2',
+        'light-surface-container': '#F0EFDD',
+        'light-surface-container-high': '#EAE9D7',
+        'light-surface-container-highest': '#E4E3D2',
+        'light-on-surface': '#1B1C12',
+        'light-surface-variant': '#E3E4C9',
+        'light-on-surface-variant': '#464835',
+        'light-outline': '#777962',
+        'light-outline-variant': '#C7C8AE',
+        'light-inverse-surface': '#303125',
+        'light-inverse-on-surface': '#F3F2E0',
+        'light-inverse-primary': '#BDD124',
+        'dark-primary': '#D9EE43',
+        'dark-on-primary': '#1A1E00',
+        'dark-primary-container': '#D9EE43',
+        'dark-on-primary-container': '#1A1E00',
+        'dark-secondary': '#C3CD80',
+        'dark-on-secondary': '#2D3400',
+        'dark-secondary-container': '#434B0B',
+        'dark-on-secondary-container': '#EEF7A6',
+        'dark-tertiary': '#91D1DE',
+        'dark-on-tertiary': '#00363E',
+        'dark-tertiary-container': '#004E5A',
+        'dark-on-tertiary-container': '#D4F7FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#13140A',
+        'dark-on-background': '#E4E3D2',
+        'dark-surface': '#13140A',
+        'dark-surface-dim': '#13140A',
+        'dark-surface-bright': '#393A2E',
+        'dark-surface-container-lowest': '#0E0F06',
+        'dark-surface-container-low': '#1B1C12',
+        'dark-surface-container': '#1F2015',
+        'dark-surface-container-high': '#2A2B1F',
+        'dark-surface-container-highest': '#35362A',
+        'dark-on-surface': '#E4E3D2',
+        'dark-surface-variant': '#464835',
+        'dark-on-surface-variant': '#C7C8AE',
+        'dark-outline': '#91927B',
+        'dark-outline-variant': '#464835',
+        'dark-inverse-surface': '#E4E3D2',
+        'dark-inverse-on-surface': '#303125',
+        'dark-inverse-primary': '#596400',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '20px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-dark-surface flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- App Header (Shared Shell) -->
+    <header class="px-page-margin pt-5 pb-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="images/image_1.png" alt="Léa Moreau" class="w-10 h-10 rounded-full object-cover border border-dark-outline-variant">
+        <div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Bonjour, Léa</p>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Catalogue</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Rechercher un cours" onclick="document.getElementById(&#39;search-input&#39;).focus()" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest">
+          <span class="material-symbols-outlined text-[20px]">search</span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications in-app (2 non lues)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-highest">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-accent"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pb-28 flex flex-col gap-6">
+
+      <!-- Search & Active Filters -->
+      <section class="flex flex-col gap-3">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3.5 pointer-events-none">search</span>
+          <input id="search-input" type="search" placeholder="Rechercher par titre, tag ou sujet…" aria-label="Rechercher dans le catalogue" class="w-full rounded-full bg-dark-surface-container border border-dark-outline-variant pl-10 pr-4 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent">
+        </div>
+
+        <!-- Filter Chips (Langue, Niveau, Durée, Tags) -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" data-filter="all" class="filter-chip shrink-0 inline-flex items-center rounded-full bg-accent text-on-accent px-4 py-2 font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Tous (12)</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" data-filter="design" class="filter-chip shrink-0 inline-flex items-center rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant px-4 py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md">Design UI</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" data-filter="fr" class="filter-chip shrink-0 inline-flex items-center rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant px-4 py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md">Français</span>
+          </button>
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" aria-pressed="false" type="button" data-filter="short" class="filter-chip shrink-0 inline-flex items-center gap-1.5 rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant px-3.5 py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-md">&lt; 5h</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" data-filter="inter" class="filter-chip shrink-0 inline-flex items-center rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant px-4 py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md">Intermédiaire</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Featured Published Course -->
+      <section aria-labelledby="featured-heading">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-dark-surface-container-high p-4 flex flex-col gap-4 border border-dark-outline-variant">
+          <header class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant tabular-nums">18 leçons · 6h 45min</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent tabular-nums">4,8 ★ (124)</span>
+          </header>
+          <div>
+            <h2 id="featured-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface text-balance">
+              Design Systems Mobiles
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant mt-1">
+              Intermédiaire · Français · 4 modules actifs
+            </p>
+          </div>
+          <footer class="flex items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-2.5">
+              <img src="images/image_2.png" alt="Camille Laurent" class="w-8 h-8 rounded-full object-cover border border-dark-outline-variant">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Camille Laurent</span>
+            </div>
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2.5 rounded-full bg-accent text-on-accent pl-1.5 pr-4 py-1.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-primary">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-on-accent text-accent" aria-hidden="true">
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </span>
+              <span data-design-text-token="label-lg">Découvrir</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Published Catalog Grid -->
+      <section class="flex flex-col gap-3" aria-labelledby="catalog-grid-heading">
+        <div class="flex items-center justify-between">
+          <h2 id="catalog-grid-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">
+            Cours publiés
+          </h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant tabular-nums">12 disponibles</span>
+        </div>
+
+        <div id="course-grid" class="grid grid-cols-2 gap-3 items-stretch">
+          <!-- Card 1 (Dark) -->
+          <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-tags="fr inter" role="button" tabindex="0" class="course-card h-full rounded-lg bg-dark-surface-container p-4 flex flex-col justify-between gap-3 border border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+            <header class="flex items-center justify-between gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Intermédiaire</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent tabular-nums">4,7 ★</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Architecture React Native</h3>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant mt-1.5 tabular-nums">12 leçons · 5h 10min</p>
+            </div>
+          </article>
+
+          <!-- Card 2 (Highlighted Lime Accent) -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-tags="design fr" role="button" tabindex="0" class="course-card h-full rounded-lg bg-accent text-on-accent p-4 flex flex-col justify-between gap-3 transition-opacity duration-state-change ease-state-change hover:opacity-95">
+            <header class="flex items-center justify-between gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-accent opacity-80">Avancé</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-accent tabular-nums">4,9 ★</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-accent">Prototypage UI Avancé</h3>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-accent opacity-80 mt-1.5 tabular-nums">16 leçons · 8h 20min</p>
+            </div>
+          </article>
+
+          <!-- Card 3 (Dark) -->
+          <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-tags="fr short" role="button" tabindex="0" class="course-card h-full rounded-lg bg-dark-surface-container p-4 flex flex-col justify-between gap-3 border border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+            <header class="flex items-center justify-between gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Débutant</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent tabular-nums">4,6 ★</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Fondamentaux SQL</h3>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant mt-1.5 tabular-nums">10 leçons · 4h 15min</p>
+            </div>
+          </article>
+
+          <!-- Card 4 (Dark) -->
+          <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-tags="design fr short" role="button" tabindex="0" class="course-card h-full rounded-lg bg-dark-surface-container p-4 flex flex-col justify-between gap-3 border border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+            <header class="flex items-center justify-between gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Débutant</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent tabular-nums">4,9 ★</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Accessibilité Numérique</h3>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant mt-1.5 tabular-nums">8 leçons · 3h 30min</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Instructors & Organizations Strip -->
+      <section class="flex flex-col gap-3" aria-labelledby="instructors-heading">
+        <div class="flex items-center justify-between">
+          <h2 id="instructors-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">
+            Instructeurs &amp; Écoles
+          </h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Vérifiés</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="rounded-md bg-dark-surface-container p-3 flex flex-col items-center gap-2 border border-dark-outline-variant text-center">
+            <img src="images/image_2.png" alt="Camille Laurent" class="w-10 h-10 rounded-full object-cover">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Camille L.</span>
+          </div>
+          <div class="rounded-md bg-dark-surface-container p-3 flex flex-col items-center gap-2 border border-dark-outline-variant text-center">
+            <div class="w-10 h-10 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center font-headline text-label-lg">
+              ES
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">École Sup&#39;</span>
+          </div>
+          <div class="rounded-md bg-dark-surface-container p-3 flex flex-col items-center gap-2 border border-dark-outline-variant text-center">
+            <div class="w-10 h-10 rounded-full bg-dark-tertiary-container text-dark-on-tertiary-container flex items-center justify-center font-headline text-label-lg">
+              NM
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Nadia M.</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Navigation Bar (Shared Shell) -->
+    <nav aria-label="Navigation principale" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-[350px] z-30 rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-3 py-2 flex items-center justify-around">
+      <a href="#catalogue" aria-current="page" class="flex flex-col items-center gap-0.5 px-3 py-1 text-accent">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">explore</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Catalogue</span>
+      </a>
+      <a href="#apprentissage" class="flex flex-col items-center gap-0.5 px-3 py-1 text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]">menu_book</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Cours</span>
+      </a>
+      <a href="#espace-pro" class="flex flex-col items-center gap-0.5 px-3 py-1 text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]">co_present</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Studio</span>
+      </a>
+      <a href="#profil" class="flex flex-col items-center gap-0.5 px-3 py-1 text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profil</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.course-card');
+      const searchInput = document.getElementById('search-input');
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        cards.forEach((card) => {
+          const tags = card.getAttribute('data-tags') || '';
+          const text = card.textContent.toLowerCase();
+          const matchFilter = activeFilter === 'all' || tags.includes(activeFilter);
+          const matchQuery = !q || text.includes(q);
+          card.hidden = !(matchFilter && matchQuery);
+        });
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.getAttribute('data-filter') || 'all';
+          chips.forEach((c) => {
+            const isActive = c === chip;
+            c.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            c.classList.toggle('bg-accent', isActive);
+            c.classList.toggle('text-on-accent', isActive);
+            c.classList.toggle('bg-dark-surface-container', !isActive);
+            c.classList.toggle('text-dark-on-surface', !isActive);
+            c.classList.toggle('border', !isActive);
+            c.classList.toggle('border-dark-outline-variant', !isActive);
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+
+
+</body></html>
