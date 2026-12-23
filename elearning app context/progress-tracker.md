@@ -25,6 +25,7 @@
   - Coquille : `lib/main.dart` (`ProviderScope`, `MaterialApp.router`, thème selon le réglage du téléphone).
   - Dépendances : `material_ui` conservé ; ajout de `flutter_riverpod`, `go_router`, `http`, `flutter_secure_storage`, `google_fonts`, `material_symbols_icons`.
   - Vérifications : `flutter analyze` sans avertissement, `flutter test` 21 tests réussis (6 de 01 + 15 de 02).
+  - PR #1 mergée dans `master` le 23/12/2026 : commit `00da6c3` (`Merge pull request #1 from self-mxm/feature/02-socle-flutter-et-design-system`). Écran vérifié par le propriétaire.
 
 ## In Progress
 
@@ -56,5 +57,6 @@
 - Groupe A attribué au collaborateur.
 - Une branche par fonctionnalité : `feature/<numéro>-<nom>`.
 - 01 : commit `e7bf96f` sur `feature/01-architecture-et-modele-de-donnees`.
-- 02 : spécification validée avant l'implémentation ; modifications sur `feature/02-socle-flutter-et-design-system`, pas encore commitées.
+- 02 : spécification validée avant l'implémentation ; commit `d1e6250` sur `feature/02-socle-flutter-et-design-system`.
+- 02 : pull request #1 créée puis mergée dans `master` le 23/12/2026 (`00da6c3`). `master` local synchronisé ; les branches 01 et 02 sont sur `origin`.
 - 02 : `flutter analyze` a montré que `package:flutter/material.dart` est déprécié en Flutter 3.50 ; `material_ui` a donc été conservé et la décision Q3 de 01 corrigée.
