@@ -2,11 +2,11 @@
 
 ## Current Phase
 
-- Groupe A — 01 et 02 terminées, prêt pour 03
+- Groupe B — 03 à 07 terminées, branchées dans le routeur, API migrée sur MariaDB 10.11.16 / MySQL (`elearning`, port 3306) et vérifiées par tests automatisés.
 
 ## Current Goal
 
-- 03 Authentification et compte (groupe B), après création du second dépôt `elearning_api`.
+- Test manuel de bout en bout (app Flutter ↔ `php artisan serve`), puis commit local (et push uniquement sur accord).
 
 ## Completed
 
@@ -27,13 +27,49 @@
   - Vérifications : `flutter analyze` sans avertissement, `flutter test` 21 tests réussis (6 de 01 + 15 de 02).
   - PR #1 mergée dans `master` le 23/12/2026 : commit `00da6c3` (`Merge pull request #1 from self-mxm/feature/02-socle-flutter-et-design-system`). Écran vérifié par le propriétaire.
 
+- **03 Authentification et compte** — groupe B — branche `feature/03-authentification-et-compte` — 23/12/2026.
+  - Dépôt API créé : `C:\Users\HP-PC\elearning_api` (Laravel 13 + Sanctum, migration des 12 tables v2.3 fidèle à `data-model.md`, compatible MySQL 8.0.16+ et SQLite tests).
+  - Routes API `/api/v1/auth/` : `POST register`, `POST login`, `POST logout`, `GET me`, `PATCH me` (`AuthController`, `AuthService`, `UtilisateurResource`, Form Requests).
+  - Flutter `lib/features/auth/` : `Utilisateur`, `AuthSession`, `AuthRepository`, `AuthController` / providers Riverpod, `AuthPage` (sans lien « Mot de passe oublié ? »), `ProfilPage` (avatar initiales, raccourcis objectif `3 / 5 / 8`, déconnexion).
+  - Fichiers partagés modifiés (validés) : `lib/core/router/app_routes.dart` (`/connexion`), `lib/core/router/app_router.dart` (`ProfilPage` sur `/profil`, `AuthPage` sur `/connexion`).
+  - Vérifications : `php artisan test --filter=AuthTest` (`7/7`, `41` assertions), `flutter analyze` sans avertissement, `flutter test` (`31/31` réussis).
+
+- **04 Catalogue et fiche cours** — groupe B — branche `feature/03-authentification-et-compte` — 23/12/2026.
+  - Fiche : `elearning app context/features/04-catalogue-et-fiche-cours.md`.
+  - API `elearning_api` : `GET /api/v1/cours` (publiés uniquement, filtres `q`, `langue`, `niveau`, `tag`, `duree_max`), `GET /api/v1/cours/{cours}` (`404` si brouillon/retiré, modules/leçons actifs, tous instructeurs retirés inclus, note moyenne dérivée, commentaires publics).
+  - Flutter `lib/features/catalogue/` : modèles typés, `CatalogueFilters`, `CatalogueRepository`, providers Riverpod, `CataloguePage`, `CourseDetailPage`, tests (`test/features/catalogue/catalogue_test.dart`).
+  - Reste : accord pour brancher `CataloguePage` et `CourseDetailPage` dans `app_routes.dart` / `app_router.dart`.
+
+- **05 Inscription et Mon apprentissage** — groupe B — branche `feature/03-authentification-et-compte` — 23/12/2026.
+  - Fiche : `elearning app context/features/05-inscription-et-mon-apprentissage.md`.
+  - API `elearning_api` : `GET /api/v1/inscriptions` (`?statut=`, exclut cours retirés, objectif journalier UTC), `POST /api/v1/cours/{cours}/inscriptions`, `DELETE /api/v1/inscriptions/{inscription}` (soft delete + suppression `progression_lecons` en transaction).
+  - Flutter `lib/features/mon_apprentissage/` : modèles typés, `ApprentissageRepository`, providers Riverpod, `MonApprentissagePage`, tests (`test/features/mon_apprentissage/apprentissage_test.dart`).
+  - Reste : accord pour brancher `MonApprentissagePage` dans `app_router.dart`.
+
+- **06 Lecture et progression** — groupe B — branche `feature/03-authentification-et-compte` — 23/12/2026.
+  - Fiche : `elearning app context/features/06-lecture-et-progression.md`.
+  - API `elearning_api` : `GET /api/v1/inscriptions/{inscription}/progression`, `GET .../lecons/{lecon}`, `POST .../lecons/{lecon}/completer` (idempotent, reprise `(Module.ordre, Lecon.ordre)`, complétion dérivée non stockée, Policy `403` si autre utilisateur).
+  - Flutter `lib/features/mon_apprentissage/screens/lesson_reader_page.dart` + tests JSON.
+  - Reste : accord pour brancher `LessonReaderPage` dans `app_routes.dart` / `app_router.dart`.
+
+- **07 Commentaires et évaluations** — groupe B — branche `feature/03-authentification-et-compte` — 23/12/2026.
+  - Fiche : `elearning app context/features/07-commentaires-et-evaluations.md`.
+  - API `elearning_api` : `POST /api/v1/inscriptions/{inscription}/commentaires` (cours, module ou leçon, jamais les deux), `PATCH /api/v1/commentaires/{commentaire}`, `PUT /api/v1/inscriptions/{inscription}/note` (1..5 uniquement après complétion du cours, modifiable tant que l'inscription est active).
+  - Flutter : méthodes `addComment`, `updateComment`, `setNote` dans `ApprentissageRepository` + affichage des commentaires publics dans `CourseDetailPage`.
+  - Flutter `lib/features/mon_apprentissage/widgets/feedback_dialogs.dart` : dialogues `showCommentDialog`, `showEditCommentDialog`, `showRatingDialog` (1–5 ★ après complétion) et `showUnenrollConfirmDialog` (confirmation de perte de progression), branchés dans `LessonReaderPage`, `MonApprentissagePage` (dont « Se désinscrire » et « Revoir » sur cours terminé) et `CourseDetailPage` (« Modifier » sur `peut_modifier`, redirection `/connexion` sur `401` à l'inscription).
+  - Filtre par tag ajouté dans `CataloguePage` (`setTag`).
+  - API `CommentaireResource` : champ `peut_modifier` calculé côté serveur (selon `sanctum` + inscription active).
+  - Routeur mis à jour (validé) : `lib/core/router/app_routes.dart` et `app_router.dart` (`CataloguePage`, `CourseDetailPage`, `MonApprentissagePage`, `LessonReaderPage`, `ProfilPage`, `AuthPage` ; `Studio` du groupe C inchangé).
+  - Vérifications globales groupe B : `php artisan test` (`13/13`, `94` assertions), `flutter analyze` (`No issues found!`), `flutter test` (`35/35`).
+
 ## In Progress
 
-- None yet.
+- None — base `elearning` migrée sur MariaDB 10.11.16 (XAMPP, `127.0.0.1:3306`, les 12 tables v2.3 + `personal_access_tokens` créées). En attente de test manuel de bout en bout et de consigne pour commit (sans push).
 
 ## Next Up
 
-- 03 Authentification et compte (groupe B), après création du second dépôt `elearning_api`.
+- Groupe C (`08` Espace instructeur, `09` Espace organisation) — hors périmètre groupe B.
+- Groupe D (`10` Notifications in-app, `11` Cycle de vie et statistiques) — hors périmètre groupe B.
 
 ## Open Questions
 
