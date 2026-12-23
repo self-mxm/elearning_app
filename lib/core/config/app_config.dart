@@ -9,4 +9,7 @@ abstract final class AppConfig {
     'API_BASE_URL',
     defaultValue: 'http://127.0.0.1:8000/api/v1',
   );
+
+  /// Délai d'expiration d'une requête HTTP.
+  static const Duration requestTimeout = Duration(seconds: 15);
 }
