@@ -2,11 +2,11 @@
 
 ## Current Phase
 
-- Groupe B — 03 à 07 terminées, branchées dans le routeur, API migrée sur MariaDB 10.11.16 / MySQL (`elearning`, port 3306) et vérifiées par tests automatisés.
+- Groupe C — 08 Espace instructeur implémentée et vérifiée (périmètre réduit) sur la branche `feature/08-espace-instructeur`.
 
 ## Current Goal
 
-- Test manuel de bout en bout (app Flutter ↔ `php artisan serve`), puis commit local (et push uniquement sur accord).
+- Faire relire l'espace instructeur et préparer le commit local sur accord, sans push.
 
 ## Completed
 
@@ -62,19 +62,31 @@
   - Routeur mis à jour (validé) : `lib/core/router/app_routes.dart` et `app_router.dart` (`CataloguePage`, `CourseDetailPage`, `MonApprentissagePage`, `LessonReaderPage`, `ProfilPage`, `AuthPage` ; `Studio` du groupe C inchangé).
   - Vérifications globales groupe B : `php artisan test` (`13/13`, `94` assertions), `flutter analyze` (`No issues found!`), `flutter test` (`35/35`).
 
+- **08 Espace instructeur** — groupe C — branche `feature/08-espace-instructeur` — 24/12/2026.
+  - Fiche : `elearning app context/features/08-espace-instructeur.md` validée en périmètre réduit.
+  - Flutter `lib/features/instructeur/` : modèles `InstructeurProfil`, `InstructeurCours`, `CoursSaisie`, `StatistiquesCours`, `StatistiquesGlobales` ; `InstructeurRepository` ; providers Riverpod et `InstructeurActions` ; `StudioPage`, `CourseFormPage`, dialogue de modification du profil.
+  - Écran Studio : gestion des états `401`, `403`, `404` (activation « Devenir instructeur »), erreur réseau avec « Réessayer » ; tableau de bord avec statistiques globales pondérées, liste des cours, profil ; création/modification, publication et demande de retrait d'un cours.
+  - Routeur : onglet Studio branché sur `StudioPage` ; routes `/studio/cours/nouveau` et `/studio/cours/:coursId/modifier` ; entrée « Devenir instructeur indépendant » du profil ouvre Studio.
+  - API utilisée : `GET/POST/PATCH /instructeur/profil`, `GET/POST /instructeur/cours`, `GET/PATCH /instructeur/cours/{cours}`, `POST /instructeur/cours/{cours}/publier`, `POST /instructeur/cours/{cours}/retirer`, `GET /instructeur/statistiques`.
+  - Limites : modules et leçons et feedbacks récents hors périmètre (pas de routes API de lecture) ; la demande de retrait est affichée localement après l'action, car la Resource cours ne renvoie pas `retrait_annonce_le` ; le retrait programmé/permanent relève d'API 11.
+  - Tests : `test/features/instructeur/instructeur_test.dart` (12 tests : modèles, repository, providers et actions).
+  - Vérifications : `flutter analyze` (`No issues found!`), `flutter test` (`47/47` réussis, dont 12 de 08).
+
 ## In Progress
 
-- None — base `elearning` migrée sur MariaDB 10.11.16 (XAMPP, `127.0.0.1:3306`, les 12 tables v2.3 + `personal_access_tokens` créées). En attente de test manuel de bout en bout et de consigne pour commit (sans push).
+- None.
 
 ## Next Up
 
-- Groupe C (`08` Espace instructeur, `09` Espace organisation) — hors périmètre groupe B.
-- Groupe D (`10` Notifications in-app, `11` Cycle de vie et statistiques) — hors périmètre groupe B.
+- **09 Espace organisation** — groupe C.
+- Groupe D (`10` Notifications in-app, `11` Cycle de vie et statistiques).
 
 ## Open Questions
 
 - Aucune pour la fonctionnalité 01.
 - Aucune pour la fonctionnalité 02.
+- API 08 : ajouter des routes `GET` pour lire les modules et leçons d'un cours, une route de liste des feedbacks et exposer `retrait_annonce_le` si l'état « Retrait demandé » doit persister après rechargement.
+- API 08 : aucun fichier `InstructeurTest.php` dans `elearning_api/tests/Feature` ; prévoir un contrôle API séparé.
 
 ## Architecture Decisions
 
@@ -96,3 +108,4 @@
 - 02 : spécification validée avant l'implémentation ; commit `d1e6250` sur `feature/02-socle-flutter-et-design-system`.
 - 02 : pull request #1 créée puis mergée dans `master` le 23/12/2026 (`00da6c3`). `master` local synchronisé ; les branches 01 et 02 sont sur `origin`.
 - 02 : `flutter analyze` a montré que `package:flutter/material.dart` est déprécié en Flutter 3.50 ; `material_ui` a donc été conservé et la décision Q3 de 01 corrigée.
+- 08 : fiche rédigée puis validée le 24/12/2026 en périmètre réduit ; branche `feature/08-espace-instructeur` créée depuis `master`.
