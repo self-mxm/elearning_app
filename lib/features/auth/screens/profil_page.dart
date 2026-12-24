@@ -293,9 +293,14 @@ class _AuthenticatedProfile extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          const _RoleEntryCard(
-            title: 'Devenir instructeur indépendant',
-            subtitle: 'Bientôt disponible (fonctionnalité 08).',
+          _RoleEntryCard(
+            title: user.role == UtilisateurRole.instructeurIndependant
+                ? 'Espace instructeur'
+                : 'Devenir instructeur indépendant',
+            subtitle: user.role == UtilisateurRole.instructeurIndependant
+                ? 'Gérez vos cours et vos statistiques dans Studio.'
+                : 'Ouvrez Studio pour activer votre profil et créer vos cours.',
+            onTap: () => context.go(AppRoutes.studio),
           ),
           const SizedBox(height: AppSpacing.sm),
           const _RoleEntryCard(
@@ -407,50 +412,62 @@ class _GoalOptionButton extends StatelessWidget {
 }
 
 class _RoleEntryCard extends StatelessWidget {
-  const _RoleEntryCard({required this.title, required this.subtitle});
+  const _RoleEntryCard({
+    required this.title,
+    required this.subtitle,
+    this.onTap,
+  });
 
   final String title;
   final String subtitle;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.cardPadding),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainer,
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
         borderRadius: BorderRadius.circular(AppRadius.md),
-        border: Border.all(color: scheme.outlineVariant),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
+        child: Container(
+          padding: const EdgeInsets.all(AppSpacing.cardPadding),
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainer,
+            borderRadius: BorderRadius.circular(AppRadius.md),
+            border: Border.all(color: scheme.outlineVariant),
           ),
-          Icon(
-            Symbols.chevron_right,
-            size: 20,
-            color: scheme.onSurfaceVariant,
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Symbols.chevron_right,
+                size: 20,
+                color: scheme.onSurfaceVariant,
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

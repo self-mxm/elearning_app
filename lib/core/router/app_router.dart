@@ -4,11 +4,12 @@ import '../../features/auth/screens/auth_page.dart';
 import '../../features/auth/screens/profil_page.dart';
 import '../../features/catalogue/screens/catalogue_page.dart';
 import '../../features/catalogue/screens/course_detail_page.dart';
+import '../../features/instructeur/screens/course_form_page.dart';
+import '../../features/instructeur/screens/studio_page.dart';
 import '../../features/mon_apprentissage/screens/lesson_reader_page.dart';
 import '../../features/mon_apprentissage/screens/mon_apprentissage_page.dart';
 import 'app_routes.dart';
 import 'app_shell.dart';
-import 'placeholder_page.dart';
 
 /// Routeur de l'application : 4 onglets dans une coquille commune + parcours B.
 final GoRouter appRouter = GoRouter(
@@ -17,6 +18,27 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.connexion,
       builder: (context, state) => const AuthPage(),
+    ),
+    GoRoute(
+      path: AppRoutes.studioNouveauCours,
+      builder: (context, state) => CourseFormPage(
+        onBack: () => context.canPop()
+            ? context.pop()
+            : context.go(AppRoutes.studio),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.studioModifierCours,
+      builder: (context, state) {
+        final coursId =
+            int.tryParse(state.pathParameters['coursId'] ?? '') ?? 0;
+        return CourseFormPage(
+          coursId: coursId,
+          onBack: () => context.canPop()
+              ? context.pop()
+              : context.go(AppRoutes.studio),
+        );
+      },
     ),
     GoRoute(
       path: AppRoutes.coursDetail,
@@ -92,8 +114,7 @@ final GoRouter appRouter = GoRouter(
           routes: [
             GoRoute(
               path: AppRoutes.studio,
-              builder: (context, state) =>
-                  const PlaceholderPage(title: 'Studio'),
+              builder: (context, state) => const StudioPage(),
             ),
           ],
         ),
